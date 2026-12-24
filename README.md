@@ -8,6 +8,7 @@
 <img width="946" height="498" alt="Site to site pings" src="https://github.com/user-attachments/assets/5a0af5f8-0422-47c8-aaf2-fd11e4124de7" />
 ## WEBSITE TRACERT 
 <img width="960" height="513" alt="Websites pings" src="https://github.com/user-attachments/assets/8250ba56-89bc-42fb-92d3-fffeb722d568" />
+
 ## CREDENTIALS AND DOMAIN (LAB REFERENCE) 
 -**USERNAME:** 'SSEKAMANYAYASIN'
 -**IP DOMAIN:**  'yasinssekamanyaitlab.com'
