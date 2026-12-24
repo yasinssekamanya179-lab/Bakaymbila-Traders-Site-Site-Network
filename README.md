@@ -63,8 +63,8 @@
   - **DSW2(G0/1)** connected to **EDGE(B) G0/1**
   - **EDGE(B)S0/3/0** connected to **ISP**
 
-##ACCESS LISTS
-##KAMPALA AND WAKISO BRANCH
+## ACCESS LISTS
+## KAMPALA AND WAKISO BRANCH ###
   - **Access list** 10
       - This was created specifically for PAT giving the router the permision to connvert the allowed addresses to public ip address.
   - **Access list** WEBSITE ACCESS
