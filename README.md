@@ -4,9 +4,9 @@
 <img width="952" height="511" alt="dns resolution pings" src="https://github.com/user-attachments/assets/a4089317-fb52-4373-ba80-d14310e57585" />
 ##REMOTE ACCESS
 <img width="948" height="511" alt="Remote access" src="https://github.com/user-attachments/assets/7729c9c6-0a47-481f-9ce8-26a2b5a80078" />
-##SITE TO SITE PINGS
+##SITE TO SITE TRACERT
 <img width="946" height="498" alt="Site to site pings" src="https://github.com/user-attachments/assets/5a0af5f8-0422-47c8-aaf2-fd11e4124de7" />
-##WEBSITE PINGS
+##WEBSITE TRACERT
 <img width="960" height="513" alt="Websites pings" src="https://github.com/user-attachments/assets/8250ba56-89bc-42fb-92d3-fffeb722d568" />
 ##CREDENTIALS AND DOMAIN (LAB REFERENCE)
 -**USERNAME:** 'SSEKAMANYAYASIN'
@@ -22,8 +22,8 @@
 | Kampala HQ            | Server Room (VLAN 40)    |  '10.0.1.96/29'          |
 | Kampala HQ            | DSW1 - EDGE(A)             |  '10.0.1.104/30'        |
 | WAN                      | GRE Tunnel                     |  '10.0.2.132/30'        |
-| Entebbe Branch       | Sales (VLAN 50)              |  '10.0.2.0/26'            |
-| Entebbe Branch       | Server Room (VLAN 60)    |  '10.0.2.64/26'          |
+| Wakiso Branch       | Sales (VLAN 50)              |  '10.0.2.0/26'            |
+| Wakiso Branch       | Server Room (VLAN 60)    |  '10.0.2.64/26'          |
 | ISP Edge                | EDGE(A) to ISP               |  '100.0.2.0/30'          |
 | ISP Edge                | EDGE(B) to ISP               |  '100.0.2.4/30'          |
 
@@ -51,7 +51,7 @@
   - **DSW1(G0/1) connected to EDGE(A)G0/1**
   - **EDGE(A)S0/3/1 connected to ISP**
 
-##ENTEBBE BRANCH
+##WAKISO BRANCH
   - **Digital marketier** connected to **ASW3(F0/3)**
   - **SALES1** connected to **ASW3(F0/4)**
   - **Sales Printer** connected to **ASW3(F0/5)**
@@ -64,7 +64,7 @@
   - **EDGE(B)S0/3/0** connected to **ISP**
 
 ##ACCESS LISTS
-##KAMPALA AND ENTEBBE BRANCH
+##KAMPALA AND WAKISO BRANCH
   - **Access list** 10
       - This was created specifically for PAT giving the router the permision to connvert the allowed addresses to public ip address.
   - **Access list** WEBSITE ACCESS
