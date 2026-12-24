@@ -74,7 +74,7 @@
       **YOUTUBE(LAB):** Access denied
       **CENTENARY BANK(LAB):** Access allowed
    - **Access list** 20
-      - This was created to allow IT TECH PC to access all devices at Entebbe branch remotely from Kampala HQ
+      - This was created to allow IT TECH PC to access all devices at Wakiso branch remotely from Kampala HQ
 
 
 
