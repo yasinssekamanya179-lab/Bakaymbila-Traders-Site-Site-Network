@@ -1,21 +1,21 @@
-##BAKAYMBILA TRADERS NETWORKING SINGLE HOMED SITE TO SITE LINKED TOPOLOGY
+## BAKAYMBILA TRADERS NETWORKING SINGLE HOMED SITE TO SITE LINKED TOPOLOGY ##
 <img width="960" height="503" alt="TOPOLOGY" src="https://github.com/user-attachments/assets/cebe8c97-70ac-42aa-acd3-ced5a900b924" />
-##DNS RESOLUTION PINGS
+## DNS RESOLUTION PINGS ###
 <img width="952" height="511" alt="dns resolution pings" src="https://github.com/user-attachments/assets/a4089317-fb52-4373-ba80-d14310e57585" />
-##REMOTE ACCESS
+## REMOTE ACCESS ###
 <img width="948" height="511" alt="Remote access" src="https://github.com/user-attachments/assets/7729c9c6-0a47-481f-9ce8-26a2b5a80078" />
-##SITE TO SITE TRACERT
+## SITE TO SITE TRACERT ###
 <img width="946" height="498" alt="Site to site pings" src="https://github.com/user-attachments/assets/5a0af5f8-0422-47c8-aaf2-fd11e4124de7" />
-##WEBSITE TRACERT
+## WEBSITE TRACERT ###
 <img width="960" height="513" alt="Websites pings" src="https://github.com/user-attachments/assets/8250ba56-89bc-42fb-92d3-fffeb722d568" />
-##CREDENTIALS AND DOMAIN (LAB REFERENCE)
+## CREDENTIALS AND DOMAIN (LAB REFERENCE) ###
 -**USERNAME:** 'SSEKAMANYAYASIN'
 -**IP DOMAIN:**  'yasinssekamanyaitlab.com'
 -**PASSWORD:** 'Project3'
 -**KAMPALA WIFI PASSWORD:** 'Project3'
 -**ENTEBBE WIFI PASSWORD:** 'PRoject3'
 
-##ADDRESSING & VLANS
+## ADDRESSING & VLANS ###
 |  Scope                    | Segment/Link                 |    Subnet                 |
 | Kampala HQ            | Accounts (VLAN 20)         |  '10.0.1.0/26'           |
 | Kampala HQ            | HR Department (VLAN 30)|  '10.0.1.64/27'          |
@@ -27,13 +27,13 @@
 | ISP Edge                | EDGE(A) to ISP               |  '100.0.2.0/30'          |
 | ISP Edge                | EDGE(B) to ISP               |  '100.0.2.4/30'          |
 
-##SIMULATED EXTERNAL TARGETS
+## SIMULATED EXTERNAL TARGETS ###
 - **You Tube (lab):**  '172.217.166.104/29' 
 - **Google DNS (lab):** '8.8.8.0/28'
 - **Centenary Bank (lab):** '196.10.138.0/26'
 
-##CONNECTIONS DESCRIPTION
-##KAMPALA BRANCH
+## CONNECTIONS DESCRIPTION ###
+## KAMPALA BRANCH
   - **Accountant1:** connected to **ASW1(F0/3)**
   - **Accounts Printer:** connected to **ASW1(F0/4)**
   - **Accountant2:** connected to **ASW1(F0/5)**
@@ -51,7 +51,7 @@
   - **DSW1(G0/1) connected to EDGE(A)G0/1**
   - **EDGE(A)S0/3/1 connected to ISP**
 
-##WAKISO BRANCH
+## WAKISO BRANCH ###
   - **Digital marketier** connected to **ASW3(F0/3)**
   - **SALES1** connected to **ASW3(F0/4)**
   - **Sales Printer** connected to **ASW3(F0/5)**
