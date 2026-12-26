@@ -1,0 +1,157 @@
+Building configuration...
+
+Current configuration : 2615 bytes
+!
+version 15.1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname EDGE(A)
+!
+!
+!
+enable secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+username SSEKAMANYAYASIN privilege 15 secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+!
+license udi pid CISCO2911/K9 sn FTX152445HE-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain-name yasinssekamanyaitlab.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ ip address 10.0.2.133 255.255.255.252
+ mtu 1476
+ tunnel source Serial0/3/1
+ tunnel destination 100.0.2.6
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/1
+ ip address 10.0.1.105 255.255.255.252
+ ip nat inside
+ ip access-group WEBSITES-ACCESS in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/3/1
+ ip address 100.0.2.2 255.255.255.252
+ ip nat outside
+ clock rate 2000000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 100
+ network 100.0.2.0 0.0.0.3
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.1.104 0.0.0.3 area 0
+ network 10.0.2.132 0.0.0.3 area 0
+ default-information originate
+!
+ip nat inside source list 10 interface Serial0/3/1 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 100.0.2.1 
+!
+ip flow-export version 9
+!
+!
+access-list 10 permit 10.0.1.0 0.0.0.63
+access-list 10 permit 10.0.1.64 0.0.0.31
+access-list 10 permit 10.0.1.104 0.0.0.3
+ip access-list extended WEBSITES-ACCESS
+ permit tcp 10.0.1.0 0.0.0.63 host 8.8.8.8 eq www
+ permit tcp 10.0.1.0 0.0.0.63 host 8.8.8.8 eq 443
+ permit tcp 10.0.1.0 0.0.0.63 host 196.10.138.25 eq www
+ permit tcp 10.0.1.0 0.0.0.63 host 196.10.138.25 eq 443
+ permit tcp 10.0.1.64 0.0.0.31 host 8.8.8.8 eq www
+ permit tcp 10.0.1.64 0.0.0.31 host 8.8.8.8 eq 443
+ permit tcp 10.0.1.64 0.0.0.31 host 196.10.138.25 eq www
+ permit tcp 10.0.1.64 0.0.0.31 host 196.10.138.25 eq 443
+ permit ospf any any
+ permit icmp any any
+ permit tcp any any eq 22
+ permit udp any any eq 123
+access-list 20 permit host 10.0.1.99
+!
+banner motd ^CUTHORISED USERS ONLY
+banner motd ^C
+!
+!
+!
+!
+logging trap debugging
+logging 10.0.1.98
+line con 0
+ exec-timeout 3 0
+ logging synchronous
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+!
+!
+ntp authentication-key 1 md5 08115E41031C060341 7
+ntp authenticate
+ntp trusted-key 1
+ntp master
+!
+end

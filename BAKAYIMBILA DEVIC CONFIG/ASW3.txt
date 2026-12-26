@@ -1,0 +1,169 @@
+Building configuration...
+
+Current configuration : 3316 bytes
+!
+version 15.0
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ASW3
+!
+enable secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+!
+!
+ip domain-name yasinssekamanyaitlab.com
+!
+username SSEKAMANYAYASIN secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+ip arp inspection vlan 40
+!
+ip dhcp snooping vlan 40,60
+no ip dhcp snooping information option
+ip dhcp snooping
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 50,60
+ ip dhcp snooping trust
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 50,60
+ ip dhcp snooping trust
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security violation restrict 
+ switchport port-security mac-address 0010.11E5.5925
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/4
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security violation restrict 
+ switchport port-security mac-address 0002.4A25.83EB
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/5
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security violation restrict 
+ switchport port-security mac-address 0060.5CEB.50A2
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/6
+ switchport access vlan 50
+!
+interface FastEthernet0/7
+ switchport access vlan 999
+!
+interface FastEthernet0/8
+ switchport access vlan 999
+!
+interface FastEthernet0/9
+ switchport access vlan 999
+!
+interface FastEthernet0/10
+ switchport access vlan 999
+!
+interface FastEthernet0/11
+ switchport access vlan 999
+!
+interface FastEthernet0/12
+ switchport access vlan 999
+!
+interface FastEthernet0/13
+ switchport access vlan 999
+!
+interface FastEthernet0/14
+ switchport access vlan 999
+!
+interface FastEthernet0/15
+ switchport access vlan 999
+!
+interface FastEthernet0/16
+ switchport access vlan 999
+!
+interface FastEthernet0/17
+ switchport access vlan 999
+!
+interface FastEthernet0/18
+ switchport access vlan 999
+!
+interface FastEthernet0/19
+ switchport access vlan 999
+!
+interface FastEthernet0/20
+ switchport access vlan 999
+!
+interface FastEthernet0/21
+ switchport access vlan 999
+!
+interface FastEthernet0/22
+ switchport access vlan 999
+!
+interface FastEthernet0/23
+ switchport access vlan 999
+!
+interface FastEthernet0/24
+ switchport access vlan 999
+!
+interface GigabitEthernet0/1
+ switchport access vlan 999
+!
+interface GigabitEthernet0/2
+ switchport access vlan 999
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan50
+ ip address 10.0.2.1 255.255.255.192
+!
+ip default-gateway 10.0.2.62
+!
+banner motd ^CUTHORISED USERS ONLY
+banner motd ^C
+logging trap debugging
+logging 10.0.1.98
+!
+!
+!
+access-list 20 permit host 10.0.1.99
+line con 0
+ logging synchronous
+ login local
+ exec-timeout 3 0
+!
+line vty 0 4
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+!
+!
+!
+ntp authenticate
+ntp trusted-key 1
+ntp server 10.0.2.133 key 1
+!

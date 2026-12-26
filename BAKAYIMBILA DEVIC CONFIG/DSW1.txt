@@ -1,0 +1,237 @@
+Building configuration...
+
+Current configuration : 3899 bytes
+!
+version 12.2(37)SE1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname DSW1
+!
+!
+no profinet
+enable secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username SSEKAMANYAYASIN privilege 15 secret 5 $1$mERr$hQm2bUvMHXQdp9NkSWgzS.
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp snooping vlan 20,30,40
+ip dhcp snooping
+!
+ip domain-name yasinssekamanyaitlab.com
+!
+!
+spanning-tree mode pvst
+spanning-tree vlan 20,30,40,99 priority 4096
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,30,40
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,30,40
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ ip dhcp snooping trust
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,30,40
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ ip dhcp snooping trust
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,30,40
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/6
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/8
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/9
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/10
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/11
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/12
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 999
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 999
+ shutdown
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 10.0.1.106 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ switchport access vlan 999
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan20
+ mac-address 0040.0ba1.5601
+ ip address 10.0.1.62 255.255.255.192
+ ip helper-address 10.0.1.97
+ ip ospf 1 area 0
+!
+interface Vlan30
+ mac-address 0040.0ba1.5602
+ ip address 10.0.1.94 255.255.255.224
+ ip helper-address 10.0.1.97
+ ip ospf 1 area 0
+!
+interface Vlan40
+ mac-address 0040.0ba1.5603
+ ip address 10.0.1.102 255.255.255.248
+ ip ospf 1 area 0
+!
+router eigrp 100
+ auto-summary
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.1.104 0.0.0.3 area 0
+ network 10.0.1.0 0.0.0.63 area 0
+ network 10.0.1.64 0.0.0.31 area 0
+ network 10.0.1.96 0.0.0.7 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 20 permit host 10.0.1.99
+!
+banner motd ^CUTHORISED USERS ONLY
+banner motd ^C
+!
+!
+!
+!
+!
+logging trap debugging
+logging 10.0.1.98
+line con 0
+ exec-timeout 3 0
+ logging synchronous
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 20 in
+ exec-timeout 3 0
+ login local
+ transport input ssh
+!
+!
+!
+ntp authentication-key 1 md5 08115E41031C060341 7
+ntp authenticate
+ntp trusted-key 1
+ntp server 10.0.1.105 key 1
+!
+end
